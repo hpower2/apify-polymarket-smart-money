@@ -1,0 +1,68 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "market_id": { "type": "string" },
+      "question": { "type": "string" },
+      "slug": { "type": "string" },
+      "url": { "type": "string" },
+      "end_date": { "type": ["string", "null"] },
+      "active": { "type": "boolean" },
+      "closed": { "type": "boolean" },
+      "implied_probabilities": { "type": "object" },
+      "primary_probability": { "type": "number" },
+      "overround": { "type": "number" },
+      "volume_24h": { "type": "number" },
+      "volume_total": { "type": "number" },
+      "liquidity": { "type": "number" },
+      "volume_to_liquidity_ratio": { "type": "number" },
+      "best_bid": { "type": "number" },
+      "best_ask": { "type": "number" },
+      "bid_ask_spread": { "type": "number" },
+      "spread_bps": { "type": "number" },
+      "price_change_24h": { "type": "number" },
+      "momentum_24h_pct": { "type": "number" },
+      "edge_score": { "type": "number" },
+      "signal": { "type": "string" },
+      "signals_triggered": { "type": "array", "items": { "type": "string" } },
+      "scanned_at": { "type": "string" }
+    },
+    "required": ["market_id", "question", "edge_score", "signal"]
+  },
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "question",
+          "signal",
+          "edge_score",
+          "primary_probability",
+          "volume_24h",
+          "liquidity",
+          "volume_to_liquidity_ratio",
+          "spread_bps",
+          "momentum_24h_pct",
+          "url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "question": { "label": "Market", "format": "text" },
+          "signal": { "label": "Signal", "format": "text" },
+          "edge_score": { "label": "Edge Score", "format": "number" },
+          "primary_probability": { "label": "Primary Prob", "format": "number" },
+          "volume_24h": { "label": "24h Volume ($)", "format": "number" },
+          "liquidity": { "label": "Liquidity ($)", "format": "number" },
+          "volume_to_liquidity_ratio": { "label": "Vol/Liq Ratio", "format": "number" },
+          "spread_bps": { "label": "Spread (bps)", "format": "number" },
+          "momentum_24h_pct": { "label": "24h Momentum (%)", "format": "number" },
+          "url": { "label": "Polymarket URL", "format": "link" }
+        }
+      }
+    }
+  }
+}

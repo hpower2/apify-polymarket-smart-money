@@ -1,0 +1,20 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Polymarket Smart Money Scanner Output",
+  "description": "Enriched Polymarket prediction market analytics and run summary.",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Analyzed Polymarket Markets",
+      "description": "Dataset items containing implied probabilities, volume/liquidity flow ratios, bid-ask spreads, 24h momentum, edge scores, and trading signals.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run Summary",
+      "description": "JSON summary with total_markets, top_signal, and top_edge_score.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/OUTPUT"
+    }
+  }
+}
