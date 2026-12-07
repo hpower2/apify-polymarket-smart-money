@@ -1,0 +1,67 @@
+{
+  "title": "Polymarket Smart Money Scanner Input",
+  "description": "Configure filters and limits for scanning live Polymarket prediction markets.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "maxMarkets": {
+      "title": "Max Markets to Analyze",
+      "type": "integer",
+      "description": "Maximum number of analyzed markets to return (sorted by composite edge_score descending).",
+      "default": 50,
+      "prefill": 25,
+      "minimum": 1,
+      "maximum": 500,
+      "editor": "number"
+    },
+    "minVolume24h": {
+      "title": "Minimum 24h Volume (USD)",
+      "type": "number",
+      "description": "Filter out illiquid markets below this 24-hour trading volume in USD.",
+      "default": 1000,
+      "prefill": 5000,
+      "minimum": 0,
+      "editor": "number"
+    },
+    "minLiquidity": {
+      "title": "Minimum Liquidity (USD)",
+      "type": "number",
+      "description": "Filter out markets with order-book liquidity below this USD threshold.",
+      "default": 500,
+      "prefill": 1000,
+      "minimum": 0,
+      "editor": "number"
+    },
+    "searchQuery": {
+      "title": "Keyword Filter",
+      "type": "string",
+      "description": "Optional case-insensitive keyword filter applied to market questions and slugs (e.g., 'bitcoin', 'fed', 'election').",
+      "default": "",
+      "editor": "textfield"
+    },
+    "signalFilter": {
+      "title": "Signal Filter",
+      "type": "array",
+      "description": "Optional list of signal classifications to keep. Leave empty to return all signals.",
+      "items": {
+        "type": "string",
+        "enum": [
+          "HIGH_CONVICTION_FLOW",
+          "MISPRICED_SPREAD",
+          "MOMENTUM_BREAKOUT",
+          "NEUTRAL"
+        ]
+      },
+      "default": [],
+      "editor": "select"
+    },
+    "includeClosed": {
+      "title": "Include Closed Markets",
+      "type": "boolean",
+      "description": "Whether to include closed/resolved markets in the scan.",
+      "default": false,
+      "editor": "checkbox"
+    }
+  },
+  "required": []
+}

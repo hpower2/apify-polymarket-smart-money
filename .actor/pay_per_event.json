@@ -1,0 +1,12 @@
+{
+  "actor-start": {
+    "eventTitle": "Actor start",
+    "eventDescription": "Charged once when a Polymarket Smart Money scan starts.",
+    "eventPriceUsd": 0.005
+  },
+  "market-analyzed": {
+    "eventTitle": "Market analyzed",
+    "eventDescription": "Charged for each live Polymarket market analyzed and returned with edge_score and signal classification.",
+    "eventPriceUsd": 0.002
+  }
+}
